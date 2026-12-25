@@ -84,6 +84,11 @@ describe('linkup CLI', () => {
       name: 'invalid search --max-results',
     },
     {
+      args: ['search', 'q', '--max-tokens-per-snippet', '0'],
+      expectedError: /max-tokens-per-snippet|positive integer/i,
+      name: 'invalid search --max-tokens-per-snippet',
+    },
+    {
       args: ['fetch'],
       expectedError: /url|argument|missing/i,
       name: 'missing fetch url argument',

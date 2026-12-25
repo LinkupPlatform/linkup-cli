@@ -25,6 +25,8 @@ describe('search command integration', () => {
       '--include-inline-citations',
       '--max-results',
       '8',
+      '--max-tokens-per-snippet',
+      '250',
     ]);
 
     expect(fakeClient.search).toHaveBeenCalledWith({
@@ -32,6 +34,7 @@ describe('search command integration', () => {
       includeImages: true,
       includeInlineCitations: true,
       maxResults: 8,
+      maxTokensPerSnippet: 250,
       outputType: 'sourcedAnswer',
       query: 'hello world',
     });
