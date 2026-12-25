@@ -34,6 +34,7 @@ type SearchCliOptions = {
   includeInlineCitations?: boolean;
   includeSources?: boolean;
   maxResults?: number;
+  maxTokensPerSnippet?: number;
 };
 
 type BuildSearchParamsResult = {
@@ -64,6 +65,7 @@ type SearchCommandOptions = {
   includeInlineCitations?: boolean;
   includeSources?: boolean;
   maxResults?: number;
+  maxTokensPerSnippet?: number;
   file?: string;
   async?: boolean;
   wait?: boolean;
@@ -84,6 +86,7 @@ function toSearchCliOptions(
     includeInlineCitations: options.includeInlineCitations,
     includeSources: options.includeSources,
     maxResults: options.maxResults,
+    maxTokensPerSnippet: options.maxTokensPerSnippet,
     outputType: OUTPUT_TYPE_MAP[options.output],
     outputTypeExplicit,
     schema: options.schema,
@@ -158,6 +161,9 @@ function buildSearchExtraParams(opts: SearchCliOptions): Partial<SearchParams> {
     ...buildCommonParams(opts),
     ...(opts.includeImages && { includeImages: true }),
     ...(opts.maxResults !== undefined && { maxResults: opts.maxResults }),
+    ...(opts.maxTokensPerSnippet !== undefined && {
+      maxTokensPerSnippet: opts.maxTokensPerSnippet,
+    }),
     ...(opts.outputType === 'sourcedAnswer' &&
       opts.includeInlineCitations && { includeInlineCitations: true }),
     ...(opts.outputType === 'structured' && opts.includeSources && { includeSources: true }),
@@ -244,6 +250,11 @@ export function registerSearchCommand(program: Command): void {
     .option('--include-inline-citations', 'Include inline citations in sourced answers')
     .option('--include-sources', 'Include source records with structured output')
     .option('--max-results <number>', 'Maximum number of search results', parsePositiveInt)
+    .option(
+      '--max-tokens-per-snippet <number>',
+      'Best-effort maximum number of tokens per search result snippet',
+      parsePositiveInt,
+    )
     .option('-f, --file <path>', 'Read query from a file')
     .option('--async', 'Run the search as an asynchronous task')
     .option('-w, --wait', 'Wait for the asynchronous task to complete and print the result')

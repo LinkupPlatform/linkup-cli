@@ -44,6 +44,7 @@ describe('buildSearchParams', () => {
       includeDomains: ['linkup.so', 'docs.linkup.so'],
       includeImages: true,
       maxResults: 10,
+      maxTokensPerSnippet: 250,
       outputType: 'searchResults',
       toDate,
     });
@@ -55,6 +56,7 @@ describe('buildSearchParams', () => {
       includeDomains: ['linkup.so', 'docs.linkup.so'],
       includeImages: true,
       maxResults: 10,
+      maxTokensPerSnippet: 250,
       outputType: 'searchResults',
       query: 'q',
       toDate,
